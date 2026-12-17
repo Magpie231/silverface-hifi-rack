@@ -51,8 +51,8 @@ Run the installer as the signed-in desktop user. Choose one installation mode.
 | `./install.sh --enable` | Also start now and enable the user service for future graphical logins. |
 | `./install.sh --rollback` | Stop and disable the rack service and remove the managed files. Repeating this is safe. |
 
-Open **Silverface Hi-Fi Rack** in the application menu to start the installed
-service. Its **Close Silverface Hi-Fi Rack** action stops it. The same operations
+Open **Hi-Fi Rack** in the application menu to start the installed
+service. Its **Close Hi-Fi Rack** action stops it. The same operations
 are available in a terminal.
 
 ```sh

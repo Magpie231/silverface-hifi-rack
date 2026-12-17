@@ -83,7 +83,7 @@ cat >"$stage/$app.desktop" <<EOF
 $tag
 [Desktop Entry]
 Type=Application
-Name=Silverface Hi-Fi Rack
+Name=Hi-Fi Rack
 Comment=Show the reel deck and stereo meters on HDMI-A-1
 Icon=$payload/share/$app/silverface.png
 Exec=systemctl --user start $app.service
@@ -93,7 +93,7 @@ Categories=AudioVideo;Audio;
 Actions=Stop;
 
 [Desktop Action Stop]
-Name=Close Silverface Hi-Fi Rack
+Name=Close Hi-Fi Rack
 Exec=systemctl --user stop $app.service
 EOF
 if command -v desktop-file-validate >/dev/null; then
