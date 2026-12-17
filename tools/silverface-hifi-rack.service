@@ -1,0 +1,16 @@
+# Managed by Magpie231/silverface-hifi-rack
+[Unit]
+Description=Silverface Hi-Fi Rack on HDMI-A-1
+PartOf=graphical-session.target
+After=graphical-session-pre.target pipewire.service
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/silverface-hifi-rack --output HDMI-A-1
+Restart=on-abnormal
+RestartSec=3
+TimeoutStopSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target
