@@ -29,9 +29,12 @@ In normalized top-left coordinates +x runs right, +y runs down. Rectangles
 are `{x,y,w,h}` and points are `{x,y}`. A radius is a fraction of frame
 **width**, including when used on the vertical axis. Round the projected
 crop outwards to integral stage pixels, then normalize it. The shipping
-texture has exactly that extent. Alpha is associated for filtering and
-Qt Quick compositing. PNGs store straight sRGB and linear coverage per
-the PNG specification, preventing a second premultiplication at upload.
+texture has exactly that extent. The texture PNGs use the explicit
+`Silverface-Alpha=premultiplied` data convention. Color is filtered in
+linear light weighted by coverage, transferred to SDR sRGB, then associated
+for Qt Quick. The provider reinterprets the tagged RGBA bytes without
+premultiplying twice. Ordinary viewers assume straight alpha. Use the
+standard, opaque QA contact sheets to inspect edge quality.
 
 - `rects` maps identifiers to plate crops, VFD and timer bounds, scale and
   legend areas and physical hitboxes including `source` and `volume`.
@@ -78,6 +81,7 @@ Run these from the project root. Render and audio regeneration are optional
 when using committed data.
 
 ```sh
+scripts/fetch-materials.sh
 blender -b --factory-startup --python-exit-code 1 -P scripts/render_deck.py
 python3 scripts/process_plates.py
 python3 scripts/verify_assets.py
