@@ -1,0 +1,7 @@
+/build*/
+/.cache/
+/.local/
+__pycache__/
+*.py[cod]
+*.user
+*.blend*
