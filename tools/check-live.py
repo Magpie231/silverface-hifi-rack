@@ -24,7 +24,9 @@ cache = root / ".cache/live"
 cache.mkdir(exist_ok=True, parents=True)
 log = (cache / "app.log").open("w")
 trace = home / "trace.jsonl"
-sock = str(home / "mpv.sock")
+os.environ.pop("SILVERFACE_MPV_SOCKET", None)
+os.environ.pop("MPV_HOME", None)
+sock = str(Path(os.environ["XDG_RUNTIME_DIR"]) / "mpv.sock")
 children = []
 reports = []
 a = json.loads((root / "assets/anchors.json").read_text())
@@ -202,8 +204,6 @@ app = spawn(
     "build/silverface-hifi-rack",
     "--output",
     "HEADLESS-1",
-    "--mpv-socket",
-    sock,
     "--diagnostics",
     str(trace),
 )
@@ -437,6 +437,38 @@ assert 0 < dark["t"] - held["t"] < 1
 stop(other_mpv)
 stop(music)
 until("Pulse owner loss clears the meter", lambda d: not d["pid"] and not d["node"])
+
+# Use the ordinary launcher, a private home and the default connection path.
+# The private session has no user service, so mpv should keep its own defaults.
+plugin = home / ".local/lib/silverface-mpv/mpris.so"
+plugin.parent.mkdir(parents=True)
+plugin.symlink_to(Path(sys.argv[1]).resolve())
+launcher = ("tools/mpv-launcher.sh", "--ao=pipewire", "--really-quiet")
+first_player = spawn(*launcher, "--pause", "--", str(home / "a.wav"))
+until(
+    "ordinary mpv launch connects on the default socket",
+    lambda d: d["pid"] == first_player.pid and d["transport"] == "pause",
+)
+assert ipc("pid") == first_player.pid and not ipc("options/idle")
+assert not ipc("options/force-window") and ipc("options/screen-name") != "DP-1"
+second_player = spawn(*launcher, "--", str(home / "b.wav"))
+row = until(
+    "second launcher window has independent controls and isolated stereo",
+    lambda d: d["pid"] == second_player.pid and d["api"] == "MPRIS2" and amplitude(d, 0.08, 0.48),
+)
+check_graph(row)
+assert ipc("pid") == first_player.pid and ipc("pause") is True
+stop(second_player)
+until(
+    "first player retains its socket after the second closes",
+    lambda d: d["pid"] == first_player.pid and d["transport"] == "pause",
+)
+click("hit_play")
+until(
+    "rack resumes the original player and meters its channels",
+    lambda d: d["pid"] == first_player.pid and d["transport"] == "play" and amplitude(d, 0.3, 0.1),
+)
+stop(first_player)
 assert unrelated.poll() is None
 stop(app)
 assert app.returncode == 0, app.returncode

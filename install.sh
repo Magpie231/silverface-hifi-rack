@@ -61,6 +61,7 @@ if [[ $action == --rollback ]]; then
     if [[ -f $unit ]]; then
         systemctl --user disable --now "$app.service"
     fi
+    tools/setup-mpv.sh --rollback
     rm -f -- "$entry" "$unit" "$bin"
     rm -rf -- "$payload"
     systemctl --user daemon-reload

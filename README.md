@@ -80,6 +80,34 @@ even if Audacious starts after the rack.
 
 ### mpv
 
+#### Automatic connection on Debian
+
+Run `tools/setup-mpv.sh` once as your desktop user. Open videos as usual
+from Dolphin, the application menu, or a terminal. The launcher uses
+`~/.local/bin/mpv`, so `~/.local/bin` must come before `/usr/bin` in your
+desktop session's `PATH`.
+
+* **Hi-Fi Rack open** — mpv requests DP-1, displays its window immediately
+  and stays open after playback. Leave **SOURCE** on **AUTO** or select **MPV**.
+* **Hi-Fi Rack closed** — mpv uses its normal window and exit behavior.
+  Starting mpv never starts the rack. You can open the rack later to connect
+  to an existing player without moving its window or restarting playback.
+
+The launcher checks the installed user service at startup. The first player
+offers a local control socket at `$XDG_RUNTIME_DIR/mpv.sock` in either mode.
+Additional windows use [mpv-mpris](https://github.com/hoyon/mpv-mpris) so
+they can register independently without taking over the first socket.
+Setup copies that plugin and its copyright file from Debian's installed
+package or extracts them locally with `apt-get download mpv-mpris`.
+It leaves `mpv.conf`, the system mpv binary, and display settings alone.
+
+Use `/usr/bin/mpv` to bypass the launcher for one invocation. Explicit IPC
+options, `--no-config`, and headless jobs such as `--vo=null` also bypass it.
+Run `tools/setup-mpv.sh --rollback` to remove only the automatic connection.
+Full rack removal with `./install.sh --rollback` includes this step.
+
+#### Manual connection
+
 The rack watches for [mpv-mpris](https://github.com/hoyon/mpv-mpris) and
 checks the usual user and system script directories at startup. For a
 permanent MPRIS connection, install Debian's optional

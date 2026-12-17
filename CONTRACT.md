@@ -15,7 +15,7 @@ has incompatible geometry or disappears. Preview is an explicitly windowed
 | `src/` | C++ application, Qt Quick components and motion |
 | `shaders/` | GLSL sources compiled by Qt Shader Tools into the executable |
 | `daemon/` | In-process MPRIS, mpv IPC, PipeWire and Foley bridge |
-| `tools/` | Dependency helpers, tests, stage capture and recording |
+| `tools/` | Dependency helpers, optional mpv launcher, tests, stage capture and recording |
 | `qa/` | Six reference stills, alpha proofs, anchor overlay, video and reports |
 | `build/`, `.cache/` | Disposable build output and 2× render intermediates, ignored by Git |
 | root | `CMakeLists.txt`, `install.sh`, `README.md`, this contract, formatting and Git metadata |
@@ -132,10 +132,18 @@ private media metadata by recording synthetic cues on a private compositor.
 `./install.sh` builds and installs user-owned files only. Reinstall updates
 the same paths. `./install.sh --rollback` stops and disables the rack's own
 user unit if active, removes the rack launcher, payload, desktop entry and
-unit and reloads the user manager. Repeating rollback must be harmless.
+unit and reloads the user manager. It also rolls back the optional mpv
+launcher. Repeating rollback must be harmless.
 No package installation, changes to player config, desktop theme, cursor,
 KWin rules, output layout, refresh rate, HDR or other services. Never delete
 the checkout, a user's music, player socket or unrelated files.
+
+`tools/setup-mpv.sh` opts into automatic connection for ordinary mpv
+launches. Only an active installed rack service enables the immediate
+window, DP-1 preference and idle mode. Keep the first player's IPC socket
+private and preserve it across concurrent launches. Subsequent players can
+register via MPRIS. Never start the rack from mpv. Standalone removal with
+`tools/setup-mpv.sh --rollback` must leave the rack and running players alone.
 
 ## Managed user paths
 
@@ -143,6 +151,8 @@ the checkout, a user's music, player socket or unrelated files.
 | --- | --- |
 | `~/.local/bin/silverface-hifi-rack` | Link to the installed binary |
 | `~/.local/lib/silverface-hifi-rack/` | Binary, assets, icon, Foley and payload checksums |
+| `~/.local/bin/mpv` | Optional link to the per-user mpv launcher |
+| `~/.local/lib/silverface-mpv/` | Optional launcher, mpv-mpris plugin, copyright and checksums |
 | `$XDG_CONFIG_HOME/systemd/user/silverface-hifi-rack.service` | Dedicated user service |
 | `$XDG_DATA_HOME/applications/io.github.Magpie231.Silverface.desktop` | Application launcher and stop action |
 

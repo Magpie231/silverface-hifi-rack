@@ -45,8 +45,13 @@
     "only the overloaded left channel reaches the end stop and lights its peak lamp",
     "peak survives the last loud block after pause",
     "peak releases and both needles settle in silence",
-    "Pulse owner loss clears the meter"
+    "Pulse owner loss clears the meter",
+    "ordinary mpv launch connects on the default socket",
+    "second launcher window has independent controls and isolated stereo",
+    "mpv process identity and two exclusive channel links",
+    "first player retains its socket after the second closes",
+    "rack resumes the original player and meters its channels"
   ],
   "virtual_sink": true,
-  "stage_rate": 62.45
+  "stage_rate": 62.46
 }
