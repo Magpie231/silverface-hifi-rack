@@ -1,0 +1,10 @@
+{
+  "plates": 46,
+  "partial_alpha_pixels": 103916,
+  "silhouette_error_px": {
+    "reel_L": 0.0,
+    "reel_R": 0.0,
+    "volume": 0.0
+  },
+  "projection_rectangles": 136
+}

@@ -1,0 +1,6 @@
+{
+  "reference": "RGBA64 Cycles, independent 12 × 12 Lanczos and sRGB transfer",
+  "reconstructed_partial_pixels": 94302,
+  "white_mask_partial_pixels": 9614,
+  "maximum_rgba_error_8bit": 0
+}

@@ -1,0 +1,34 @@
+{
+  "CUES": {
+    "idle": {
+      "player": "none", "source": "auto", "transport": "stop",
+      "artist": "", "title": "", "position": 0, "duration": 0, "volume": 0,
+      "levels": [0, 0], "clips": [false, false], "angles": [0, 49], "marquee": 0
+    },
+    "playing_audacious": {
+      "player": "audacious", "source": "auto", "transport": "play",
+      "artist": "Mara Vale", "title": "Night Ferry", "position": 106, "duration": 302, "volume": 0.62,
+      "levels": [0.646, 0.545], "clips": [false, false], "angles": [-12, 56], "marquee": 0
+    },
+    "playing_mpv": {
+      "player": "mpv", "source": "mpv", "transport": "play",
+      "artist": "North Quay", "title": "The Last Train Through the City", "position": 2643, "duration": 6393, "volume": 0.43,
+      "levels": [0.505, 0.712], "clips": [false, false], "angles": [38, 94], "marquee": 55
+    },
+    "paused": {
+      "player": "audacious", "source": "aud", "transport": "pause",
+      "artist": "The Warm Front", "title": "Side B", "position": 198, "duration": 286, "volume": 0.49,
+      "levels": [0, 0], "clips": [false, false], "angles": [73, 21], "marquee": 0
+    },
+    "seeking_ff": {
+      "player": "mpv", "source": "auto", "transport": "ff",
+      "artist": "Juniper", "title": "Camera Obscura", "position": 581, "duration": 645, "volume": 0.56,
+      "levels": [0.145, 0.167], "clips": [false, false], "angles": [-52, 1], "marquee": 0
+    },
+    "peak_clip": {
+      "player": "audacious", "source": "aud", "transport": "play",
+      "artist": "Solent", "title": "Red Line", "position": 88, "duration": 177, "volume": 0.86,
+      "levels": [0.993, 0.947], "clips": [true, true], "angles": [23, 65], "marquee": 0
+    }
+  }
+}
