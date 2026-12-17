@@ -53,5 +53,5 @@
     "rack resumes the original player and meters its channels"
   ],
   "virtual_sink": true,
-  "stage_rate": 62.46
+  "stage_rate": 62.42
 }

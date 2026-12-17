@@ -29,8 +29,9 @@ For the dedicated console, close the preview and run the following command.
 ./build/silverface-hifi-rack --output HDMI-A-1
 ```
 
-The dedicated mode uses a keyboard-inactive Wayland layer surface on the
-named output. Use a 1920 × 1080 SDR screen at 100% scale and 60 Hz. The program
+The dedicated mode uses a Wayland layer surface on the named output. It
+leaves keyboard focus with your current app until you click the rack.
+Use a 1920 × 1080 SDR screen at 100% scale and 60 Hz. The program
 refuses `DP-1`, a missing output, or incompatible geometry. It closes if the
 target disappears. It makes no display configuration requests and leaves
 video placement to mpv. The resizable preview keeps a 16:9 image inside its
@@ -51,9 +52,10 @@ Run the installer as the signed-in desktop user. Choose one installation mode.
 | `./install.sh --enable` | Also start now and enable the user service for future graphical logins. |
 | `./install.sh --rollback` | Stop and disable the rack service and remove the managed files. Repeating this is safe. |
 
-Open **Hi-Fi Rack** in the application menu to start the installed
-service. Its **Close Hi-Fi Rack** action stops it. The same operations
-are available in a terminal.
+Open **Hi-Fi Rack** in the application menu to start the installed service.
+To close it, click a blank part of the rack and press **Esc**. Playback
+continues in mpv or Audacious. The menu also has a **Close Hi-Fi Rack**
+action. The same operations are available in a terminal.
 
 ```sh
 systemctl --user start silverface-hifi-rack.service
@@ -134,6 +136,7 @@ The rack never moves the video window.
 
 | Control | Action |
 | --- | --- |
+| **Esc** | Close the focused rack or preview. Click the faceplate first to give it focus. |
 | **SOURCE** | Click a detent or drag the switch. Click the current detent to cycle. The two illuminated nameplates are also selectable. |
 | **AUTO** | Follow the current playing source. If it pauses and the other starts playing, hand off. A manual selection stays on that family even if absent. |
 | **PREV / NEXT** | Ask the selected player to change playlist entries. |
@@ -197,8 +200,8 @@ The installer never runs `apt install`.
 The private stage needs Sway, wf-recorder, FFmpeg with libx264rgb, NumPy, and
 Pillow. The integration suite also uses mpv, Audacious, `audacious-plugins`,
 `pipewire-bin`, `pipewire-pulse`, `dbus-daemon`, `libwayland-dev`, and
-`libwayland-bin`. If needed, the helpers unpack the Sway executable or the
-mpv MPRIS test plugin under `.cache/` using the configured Debian package
+`libwayland-bin`. If needed, the helpers unpack Sway, the `wtype` test
+keyboard or the mpv MPRIS test plugin under `.cache/` using the configured Debian package
 sources. Sway's shared-library dependencies must be available.
 
 ```sh

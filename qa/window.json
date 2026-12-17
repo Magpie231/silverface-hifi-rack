@@ -18,6 +18,8 @@
     ],
     "mean_rgb_deviation": 2.314
   },
+  "escape_before_click": "only the focused preview closed",
+  "escape_after_click": "dedicated rack closed",
   "output_removed": "closed",
   "--output HEADLESS-2": "rejected"
 }

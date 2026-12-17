@@ -87,6 +87,11 @@ integration (300 ms), 0 VU at −14 dBFS RMS, +3 VU at full travel and 820 ms
 peak hold at −0.2 dBFS. A separate tagged `silverface.foley` playback stream
 must never be a capture source.
 
+Opening the dedicated rack must preserve keyboard focus in the current app.
+One click on the rack gives it focus and still operates the clicked control.
+Esc closes only the focused rack or preview, exits successfully and leaves
+player playback alone. Never register a global shortcut.
+
 ## Verification
 
 Run these from the project root. Render and audio regeneration are optional

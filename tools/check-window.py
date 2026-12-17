@@ -3,6 +3,7 @@
 
 import json
 import os
+import shutil
 import signal
 import subprocess as sp
 import time
@@ -15,6 +16,8 @@ runtime = Path(os.environ["XDG_RUNTIME_DIR"])
 if (
     str(runtime) != os.environ.get("SILVERFACE_PRIVATE_STAGE")
     or Path(os.environ["SWAYSOCK"]).parent != runtime
+    or (runtime / os.environ["WAYLAND_DISPLAY"]).parent != runtime
+    or "WAYLAND_SOCKET" in os.environ
     or os.environ["WLR_BACKENDS"] != "headless"
 ):
     raise SystemExit("Start with tools/with-stage.sh python3 tools/check-window.py")
@@ -117,6 +120,41 @@ def rejects(*args):
     checks[" ".join(args)] = "rejected"
 
 
+def check_escape(preview):
+    cache = Path(".cache/wtype")
+    keyboard = Path(shutil.which("wtype") or cache / "usr/bin/wtype")
+    if not keyboard.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        sp.run(["apt-get", "download", "wtype"], cwd=cache, check=True)
+        sp.run(["dpkg-deb", "-x", next(cache.glob("wtype_*.deb")), cache], check=True)
+
+    def escape():
+        # Give Qt time to bind the new virtual keyboard before the first key.
+        sp.run([keyboard, "-s", "200", "-k", "Escape", "-s", "100"], timeout=4, check=True)
+
+    layer = sp.Popen([app, "--output", "HEADLESS-1", "--demo"], stdout=log, stderr=log)
+    try:
+        time.sleep(0.8)
+        assert preview.poll() is None and layer.poll() is None
+        escape()
+        assert preview.wait(timeout=3) == 0 and layer.poll() is None
+        checks["escape_before_click"] = "only the focused preview closed"
+        layout = json.loads(Path("assets/anchors.json").read_text())
+        rect = layout["rects"]["top_fascia"]
+        x = round((rect["x"] + rect["w"] / 2) * layout["size"][0])
+        y = round((rect["y"] + rect["h"] / 2) * layout["size"][1])
+        for action in (f"set {x} {y}", "press button1", "release button1"):
+            assert sway(f"seat seat0 cursor {action}")[0]["success"]
+        escape()
+        assert layer.wait(timeout=3) == 0
+        checks["escape_after_click"] = "dedicated rack closed"
+        print("Escape closed only the focused window before and after one rack click")
+    finally:
+        if layer.poll() is None:
+            layer.terminate()
+            layer.wait(timeout=5)
+
+
 with Path(".cache/window.log").open("w") as log:
     outputs = sway("-t", "get_outputs")
     if len(outputs) != 1 or outputs[0]["name"] != "HEADLESS-1":
@@ -135,6 +173,7 @@ with Path(".cache/window.log").open("w") as log:
         time.sleep(0.45)
         size_test(preview.pid, 960, 540)
         size_test(preview.pid, 1280, 800)
+        check_escape(preview)
     finally:
         preview.terminate()
         preview.wait(timeout=5)

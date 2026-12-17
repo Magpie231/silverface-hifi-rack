@@ -15,6 +15,7 @@
 #include <QQuickView>
 #include <QSGRendererInterface>
 #include <QScreen>
+#include <QShortcut>
 #include <QStandardPaths>
 #include <QTimer>
 #include <csignal>
@@ -26,6 +27,21 @@ void interrupt(int) {
     interrupted = 1;
 }
 constexpr int width = 1920, height = 1080;
+
+class RackView final : public QQuickView {
+  public:
+    LayerShellQt::Window *focusOnClick = nullptr;
+
+  protected:
+    bool event(QEvent *event) override {
+        if (focusOnClick && event->type() == QEvent::MouseButtonPress) {
+            focusOnClick->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityOnDemand);
+            focusOnClick = nullptr;
+            requestActivate();
+        }
+        return QQuickView::event(event);
+    }
+};
 
 QJsonObject load(const QString &file) {
     QFile f(file);
@@ -195,7 +211,11 @@ int main(int argc, char **argv) {
         return fail("Unknown cue " + o.cue);
     const auto layout = pixels(manifest).toObject();
     Rack rack(o, manifest, cues);
-    QQuickView view;
+    RackView view;
+    QShortcut closeRack(QKeySequence(Qt::Key_Escape), &view);
+    closeRack.setContext(Qt::WindowShortcut);
+    closeRack.setAutoRepeat(false);
+    QObject::connect(&closeRack, &QShortcut::activated, &view, &QWindow::close);
     view.setResizeMode(QQuickView::SizeRootObjectToView);
     view.setColor(Qt::black);
     view.setTitle(app.applicationDisplayName());
@@ -203,7 +223,7 @@ int main(int argc, char **argv) {
         view.setMinimumSize({640, 360});
         view.resize(1280, 720);
     } else {
-        view.setFlags(Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus);
+        view.setFlags(Qt::FramelessWindowHint);
         view.setScreen(target);
         view.resize(width, height);
         using Shell = LayerShellQt::Window;
@@ -217,8 +237,15 @@ int main(int argc, char **argv) {
                           Shell::AnchorRight);
         layer->setExclusiveZone(-1);
         layer->setDesiredSize(QSize(width, height));
-        layer->setKeyboardInteractivity(Shell::KeyboardInteractivityNone);
         layer->setActivateOnShow(false);
+        // KWin can focus an interactive top layer at map time. Defer enabling
+        // input until the first click, which still reaches the rack controls.
+        if (qEnvironmentVariable("XDG_CURRENT_DESKTOP").split(':').contains("KDE", Qt::CaseInsensitive)) {
+            layer->setKeyboardInteractivity(Shell::KeyboardInteractivityNone);
+            view.focusOnClick = layer;
+        } else {
+            layer->setKeyboardInteractivity(Shell::KeyboardInteractivityOnDemand);
+        }
         layer->setCloseOnDismissed(true);
         QObject::connect(&app, &QGuiApplication::screenRemoved, &view, [target, &view](QScreen *s) {
             if (s == target)
