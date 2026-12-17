@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.22)
+project(Silverface VERSION 1.0.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick DBus Network ShaderTools)
+find_package(LayerShellQt 6.7 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PipeWire QUIET IMPORTED_TARGET libpipewire-0.3>=1.2)
+if(TARGET PkgConfig::PipeWire)
+    set(PW_LIB PkgConfig::PipeWire)
+else()
+    set(LOCAL_HEADERS "${CMAKE_SOURCE_DIR}/.cache/headers/usr/include")
+    if(NOT EXISTS "${LOCAL_HEADERS}/pipewire-0.3/pipewire/filter.h")
+        message(FATAL_ERROR "Run tools/headers.sh or install libpipewire-0.3-dev and libspa-0.2-dev")
+    endif()
+    find_library(PW_SONAME NAMES libpipewire-0.3.so.0 REQUIRED)
+    add_library(pw_local INTERFACE)
+    target_include_directories(pw_local SYSTEM INTERFACE
+        "${LOCAL_HEADERS}/pipewire-0.3" "${LOCAL_HEADERS}/spa-0.2")
+    target_link_libraries(pw_local INTERFACE ${PW_SONAME})
+    set(PW_LIB pw_local)
+endif()
+add_library(bridge STATIC
+    daemon/players.cpp daemon/players.h daemon/identity.h
+    daemon/audio.cpp daemon/audio.h daemon/foley.h daemon/meter.h)
+target_include_directories(bridge PUBLIC daemon)
+target_link_libraries(bridge PUBLIC Qt6::Core Qt6::DBus Qt6::Network PRIVATE ${PW_LIB})
+target_compile_options(bridge PRIVATE -Wall -Wextra)
+add_executable(silverface-hifi-rack src/main.cpp src/rack.cpp src/rack.h src/motion.h)
+target_compile_options(silverface-hifi-rack PRIVATE -Wall -Wextra)
+target_compile_definitions(silverface-hifi-rack PRIVATE SILVERFACE_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(silverface-hifi-rack PRIVATE
+    bridge Qt6::Quick Qt6::Gui Qt6::Qml LayerShellQt::Interface)
+qt_add_resources(silverface-hifi-rack stage PREFIX "/"
+    FILES src/Main.qml src/At.qml src/Texture.qml src/Plate.qml src/Legend.qml
+    src/Jewel.qml src/Spool.qml src/Transport.qml src/Meter.qml
+    src/Readout.qml src/Controls.qml)
+qt_add_shaders(silverface-hifi-rack lighting PREFIX "/"
+    FILES shaders/fascia.frag shaders/rotor.frag shaders/tape.frag
+    shaders/meter.frag shaders/tint.frag shaders/glass.frag shaders/phosphor.frag)
+install(TARGETS silverface-hifi-rack RUNTIME DESTINATION bin)
+install(DIRECTORY assets audio DESTINATION share/silverface-hifi-rack)
+install(FILES tools/silverface.png DESTINATION share/silverface-hifi-rack)
+
+include(CTest)
+if(BUILD_TESTING)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME contract COMMAND Python3::Interpreter "${CMAKE_SOURCE_DIR}/tools/check-contract.py")
+    add_executable(test-core tools/test-core.cpp)
+    target_include_directories(test-core PRIVATE src)
+    target_compile_options(test-core PRIVATE -Wall -Wextra)
+    target_link_libraries(test-core PRIVATE bridge)
+    add_test(NAME core COMMAND test-core "${CMAKE_SOURCE_DIR}")
+endif()
