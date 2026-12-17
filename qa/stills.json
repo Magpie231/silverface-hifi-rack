@@ -1,0 +1,92 @@
+{
+  "idle": {
+    "sha256": "5944644fe294018b881e4c7a4e314503b94594e6a7cfd64a7dfcbc49f9d4a416",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    }
+  },
+  "playing_audacious": {
+    "sha256": "cef1a0319685e674bf52376ae01aa9c993e2e2ba8d1a6306518d866770d8dc2d",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.125,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    }
+  },
+  "playing_mpv": {
+    "sha256": "5503a3845af7dc44d9f1419edf2935f028d34c4211da6b852ebf89c27315773f",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.125,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    }
+  },
+  "paused": {
+    "sha256": "04dfd1827151ff307cb01a96d685c075525eadb44d50799d91f975c0fbc18c2d",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    }
+  },
+  "seeking_ff": {
+    "sha256": "ea82b4a6437ee921fd30496228abd2d2180578f3f22637393eb538fe2ece939e",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.125,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 0,
+      "saturated_meter_fraction": 0.0
+    }
+  },
+  "peak_clip": {
+    "sha256": "ea627f1f3f1a01584a411634e6f3d460ae3f43f01c3c497296b115a3c34c11c8",
+    "width": 1920,
+    "height": 1080,
+    "L": {
+      "needle_error_px": 0.0,
+      "red_peak_pixels": 115,
+      "saturated_meter_fraction": 0.0
+    },
+    "R": {
+      "needle_error_px": 0.125,
+      "red_peak_pixels": 119,
+      "saturated_meter_fraction": 0.0
+    }
+  }
+}

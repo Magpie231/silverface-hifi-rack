@@ -1,0 +1,32 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 660,
+  "duration_seconds": 11.0,
+  "codec": "H.264",
+  "format": "yuv420p",
+  "frame_rgb_mae": 1.4332,
+  "reels": {
+    "L": {
+      "play_deg_per_frame": 1.7559,
+      "wind_deg_per_frame": 11.6729,
+      "brake_minima": [
+        -0.1298,
+        -0.1495
+      ],
+      "largest_local_residual_deg": 0.038,
+      "discontinuities": []
+    },
+    "R": {
+      "play_deg_per_frame": 2.1232,
+      "wind_deg_per_frame": 13.4048,
+      "brake_minima": [
+        -0.1687,
+        -0.1569
+      ],
+      "largest_local_residual_deg": 0.0399,
+      "discontinuities": []
+    }
+  }
+}

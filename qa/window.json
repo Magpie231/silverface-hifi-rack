@@ -1,0 +1,23 @@
+{
+  "--output DP-1": "rejected",
+  "--output MISSING": "rejected",
+  "--windowed --output HEADLESS-1": "rejected",
+  "--output HEADLESS-1 --cue bad-name": "rejected",
+  "--snapshot no-live-snapshot.png": "rejected",
+  "960x540": {
+    "content": [
+      960,
+      540
+    ],
+    "mean_rgb_deviation": 2.341
+  },
+  "1280x800": {
+    "content": [
+      1280,
+      720
+    ],
+    "mean_rgb_deviation": 2.314
+  },
+  "output_removed": "closed",
+  "--output HEADLESS-2": "rejected"
+}

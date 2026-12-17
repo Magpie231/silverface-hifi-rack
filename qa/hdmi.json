@@ -1,0 +1,12 @@
+{
+  "output": "HDMI-A-1",
+  "size": [
+    1920,
+    1080
+  ],
+  "reference_pixels_equal": true,
+  "elapsed_seconds": 13.003,
+  "qt_frame_swaps": 780,
+  "swaps_per_second": 59.986,
+  "kscreen_unchanged": true
+}
