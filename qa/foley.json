@@ -1,0 +1,62 @@
+{
+  "play_solenoid": {
+    "lufs": -14.01,
+    "dBTP": -1.08,
+    "frames": 31200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2
+  },
+  "stop_brake": {
+    "lufs": -13.97,
+    "dBTP": -1.03,
+    "frames": 31200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2
+  },
+  "button_click": {
+    "lufs": -13.95,
+    "dBTP": -1.04,
+    "frames": 31200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2
+  },
+  "toggle_snap": {
+    "lufs": -14.05,
+    "dBTP": -1.04,
+    "frames": 31200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2
+  },
+  "rew_whine_loop": {
+    "lufs": -13.99,
+    "dBTP": -1.05,
+    "frames": 115200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2,
+    "seam_difference_order_1": 0.0024176,
+    "seam_difference_order_2": 0.0022615
+  },
+  "knob_detent": {
+    "lufs": -13.95,
+    "dBTP": -1.05,
+    "frames": 31200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2
+  },
+  "tape_hiss_bed": {
+    "lufs": -14.0,
+    "dBTP": -1.07,
+    "frames": 115200,
+    "rate": 48000,
+    "bits": 24,
+    "channels": 2,
+    "seam_difference_order_1": 0.0399988,
+    "seam_difference_order_2": 0.0407393
+  }
+}
